@@ -12,10 +12,11 @@
 
 
     <nav class="navbar navbar-light bg-light" style="margin: 0.5rem; ">
-  <div class="container-fluid">
-    <a class="navbar-brand">Today's WEATHER</a>
+  <div class="container-fluid" style=" display: flex;justify-content: center;align-items: center;">
+    <a class="navbar-brand" >Today's WEATHER</a>
+    
     <form class="d-flex">
-      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" >
       <button class="btn btn-outline-success" type="submit">Search</button>
     </form>
   </div>
@@ -29,13 +30,13 @@
  
     <div class="card">
       <div class="card-img">
-         <img src="/assets/sunny.jpg" class="card-img-top" alt="...">
+         <img src="../weather/asset1/sunny.jpg" class="card-img-top" alt="...">
       </div>
      
       <div class="card-body">
-        <h2 class="card-title">Delhi</h2>
-        <h4 class="degreeCent">25&deg;C</h4>
-        <p class="card-text">WEATHER</p>
+        <h2 class="card-title">---</h2>
+        <h4 class="degreeCent">---</h4>
+        <p class="card-text weather">---</p>
       </div>
     </div> 
   </div>   
@@ -47,7 +48,7 @@
     <div class="card">
       <div class="card-body">
         <h2 class="text">UV</h2>
-        <p class="card-text">5 km/h</p>
+        <p class="card-text uv">----</p>
         
       </div>
     </div>
@@ -56,7 +57,7 @@
     <div class="card">
       <div class="card-body">
         <h2 class="text">Rain</h2>
-        <p class="card-text">5 km/h</p>
+        <p class="card-text rain">----</p>
         
       </div>
     </div>
@@ -64,8 +65,8 @@
   
     <div class="card">
       <div class="card-body">
-        <h2 class="text">Air</h2>
-        <p class="card-text">5 km/h</p>
+        <h2 class="text" >Air</h2>
+        <p class="card-text air">----</p>
         
       </div>
     </div>
@@ -73,8 +74,8 @@
  
     <div class="card">
       <div class="card-body">
-        <h2 class="text">Humidity</h2>
-        <p class="card-text">5 km/h</p>
+        <h2 class="text">Humi.</h2>
+        <p class="card-text humi">----</p>
         
       </div>
     </div>
@@ -82,30 +83,43 @@
 </div>
 <table class="table">
   <thead>
-    <tr>
-      <th scope="col">#</th>
-      <th scope="col">First</th>
-      <th scope="col">Last</th>
-      <th scope="col">Handle</th>
+    <tr style="background-color: rgb(9, 135, 245);">
+      <th scope="col" style="color: rgb(255, 255, 255);">Fmous Area</th>
+      <th scope="col" style="color: rgb(255, 255, 255);">Temp.</th>
+      <th scope="col" style="color: rgb(255, 255, 255);">Air</th>
+      <th scope="col" style="color: rgb(255, 255, 255);">Rain</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>@mdo</td>
+    <tr style="background-color: rgb(233, 213, 230);">
+      <th scope="row" class="row_kol">Kolkata</th>
+      <td class="kol_temp">---</td>
+      <td class="kol_air">---</td>
+      <td class="kol_rain">---</td>
     </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
+    <tr style="background-color: rgb(206, 226, 202);">
+      <th scope="row" class="row_sin">Singapore</th>
+      <td class="sin_temp">---</td>
+      <td class="sin_air">---</td>
+      <td class="sin_rain">---</td>
     </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td colspan="2">Larry the Bird</td>
-      <td>@twitter</td>
+    <tr style="background-color: rgb(238, 210, 235);">
+      <th scope="row" class="row_lon">London</th>
+      <td  class="lon_temp">---</td>
+      <td class="lon_air">---</td>
+       <td  class="lon_rain">---</td>
+    </tr>
+      <tr style="background-color: rgb(215, 213, 241);">
+     <th scope="row" class="row_lon">Dhaka</th>
+      <td  class="dha_temp">---</td>
+      <td class="dha_air">---</td>
+       <td  class="dha_rain">---</td>
+    </tr>
+      <tr style="background-color: rgb(241, 203, 227);">
+      <th scope="row" class="row_lon">Ladakh</th>
+      <td  class="leh_temp">---</td>
+      <td class="leh_air">---</td>
+       <td  class="leh_rain">---</td>
     </tr>
   </tbody>
 </table>
@@ -115,6 +129,7 @@
 
 <div class="footer">
   <p>"Wish You A Happy Outing"</p>
+  <p style="font-size: 1rem; font-style: italic;">Try city/county for best results.</p>
 </div>
  
 
