@@ -56,7 +56,8 @@ search_btn.addEventListener("click",(e)=>{
 async function getInfo (defaultCity){
   
    const url = new URL("https://api.weatherapi.com/v1/current.json?key=6ca9074211a64eb69ae102006262812&q=sikkim");
-   const city = defaultCity ||  input.value.trim();
+   let rawCity = input.value.trim() || defaultCity;
+   const city = rawCity.charAt(0).toUpperCase() + rawCity.slice(1).toLowerCase();
    url.searchParams.set("q", city);
    return fetch(url)
   .then((response) => {
@@ -78,13 +79,13 @@ async function getInfo (defaultCity){
     humi.innerHTML = data.current.humidity;
     weather.innerHTML = data.current.condition.text;
     if(data.current.chance_of_rain < 45){
-      img.src = "../weather/asset1/sunny.jpg"
+      img.src = "./asset1/sunny.jpg"
     }
     if(data.current.chance_of_rain > 45){
-      img.src = "../weather/asset1/rainny.jpg"
+      img.src = "./asset1/rainny.jpg"
     }
     if(data.current.temp_c < 16){
-      img.src = "../weather/asset1/winter.jpg"
+      img.src = "./asset1/winter.jpg"
     }
     return data;
   })
