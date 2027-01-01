@@ -45,6 +45,17 @@ body{
    height:90%;
     /* margin:1.5rem; */
 }
+.card-body1{
+    display:flex;
+    justify-content: space-between;
+align-items:center;}
+.card-body1 .aqi{
+    width:20%;
+    height:90%;
+    background-color:rgb(255, 255, 255);
+    border-radius:1rem;
+    padding:0.5rem
+}
 .header-left .card{
     background-color:rgba(0, 89, 255, 0.336) ;
     border-radius: 1rem 1rem 0rem 0rem;

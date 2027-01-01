@@ -37,7 +37,9 @@ let fa5_temp = document.querySelector(".leh_temp");
 let fa5_air = document.querySelector(".leh_air");
 let fa5_rain = document.querySelector(".leh_rain");
  let img = document.querySelector(".card-img-top");
-
+let aqi_value = document.querySelector(".aqi-value");
+let aqi_text = document.querySelector(".aqi-text");
+let aqi = document.querySelector(".aqi");
 search_btn.addEventListener("click",(e)=>{
   getInfo();
   getInfoKol("kolkata");
@@ -51,11 +53,11 @@ search_btn.addEventListener("click",(e)=>{
 
 
 
-
+// https://api.weatherapi.com/v1/current.json?key=6ca9074211a64eb69ae102006262812&q=sikkim
 
 async function getInfo (defaultCity){
   
-   const url = new URL("https://api.weatherapi.com/v1/current.json?key=6ca9074211a64eb69ae102006262812&q=sikkim");
+   const url = new URL("https://api.weatherapi.com/v1/current.json?key=6ca9074211a64eb69ae102006262812&q=sikkim&aqi=yes");
    let rawCity = input.value.trim() || defaultCity;
    const city = rawCity.charAt(0).toUpperCase() + rawCity.slice(1).toLowerCase();
    url.searchParams.set("q", city);
@@ -78,6 +80,34 @@ async function getInfo (defaultCity){
     air.innerHTML = `${data.current.wind_kph} km/hr`;
     humi.innerHTML = data.current.humidity;
     weather.innerHTML = data.current.condition.text;
+    aqi_value.innerHTML = data.current.air_quality["us-epa-index"];
+    if(data.current.air_quality["us-epa-index"] == 1){
+      aqi_text.innerHTML = "Good";
+       aqi.style.backgroundColor = "green";
+    }
+    if(data.current.air_quality["us-epa-index"] == 2){
+      aqi_text.innerHTML = "Moderate";
+      aqi.style.backgroundColor = "yellow";
+      
+    }
+    if(data.current.air_quality["us-epa-index"] == 3){
+      aqi_text.innerHTML = "Unhealthy for Sensitive Groups";
+      aqi.style.backgroundColor = "orange";
+    }
+    if(data.current.air_quality["us-epa-index"] == 4){
+      aqi_text.innerHTML = "Unhealthy";
+      aqi.style.backgroundColor = "red";
+    }
+    if(data.current.air_quality["us-epa-index"] == 5){
+      aqi_text.innerHTML = "Very Unhealthy";
+      aqi.style.backgroundColor = "purple";
+    }
+    if(data.current.air_quality["us-epa-index"] == 6){
+      aqi_text.innerHTML = "Hazardous";
+      aqi.style.backgroundColor = "maroon";
+    }
+      
+  
     if(data.current.chance_of_rain < 45){
       img.src = "./asset1/sunny.jpg"
     }
@@ -96,6 +126,8 @@ async function getInfo (defaultCity){
     air.innerText = "--";
     uv.innerText = "--";
     humi.innerText="--";
+    aqi_text.innerText = "--"
+    aqi_value.innerText = "--"
     console.log("ERROR - ", err);
   });
 
