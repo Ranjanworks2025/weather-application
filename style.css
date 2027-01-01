@@ -50,7 +50,7 @@ body{
     justify-content: space-between;
 align-items:center;}
 .card-body1 .aqi{
-    width:20%;
+    width:40%;
     height:90%;
     background-color:rgb(255, 255, 255);
     border-radius:1rem;
