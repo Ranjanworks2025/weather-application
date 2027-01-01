@@ -82,28 +82,28 @@ async function getInfo (defaultCity){
     weather.innerHTML = data.current.condition.text;
     aqi_value.innerHTML = data.current.air_quality["us-epa-index"];
     if(data.current.air_quality["us-epa-index"] == 1){
-      aqi_text.innerHTML = "Good";
+      aqi_text.innerHTML = "AQI Good";
        aqi.style.backgroundColor = "green";
     }
     if(data.current.air_quality["us-epa-index"] == 2){
-      aqi_text.innerHTML = "Moderate";
+      aqi_text.innerHTML = "AQI Moderate";
       aqi.style.backgroundColor = "yellow";
       
     }
     if(data.current.air_quality["us-epa-index"] == 3){
-      aqi_text.innerHTML = "Unhealthy for Sensitive Groups";
+      aqi_text.innerHTML = "AQI Unhealthy for Sensitive Groups";
       aqi.style.backgroundColor = "orange";
     }
     if(data.current.air_quality["us-epa-index"] == 4){
-      aqi_text.innerHTML = "Unhealthy";
+      aqi_text.innerHTML = "AQI Unhealthy";
       aqi.style.backgroundColor = "red";
     }
     if(data.current.air_quality["us-epa-index"] == 5){
-      aqi_text.innerHTML = "Very Unhealthy";
+      aqi_text.innerHTML = "AQI Very Unhealthy";
       aqi.style.backgroundColor = "purple";
     }
     if(data.current.air_quality["us-epa-index"] == 6){
-      aqi_text.innerHTML = "Hazardous";
+      aqi_text.innerHTML = "AQI Hazardous";
       aqi.style.backgroundColor = "maroon";
     }
       
